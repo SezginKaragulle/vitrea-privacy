@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VITREA — Kullanıcı Kılavuzu / User Manual</title>
+  <meta name="description" content="VITREA Çevrimdışı Cilt Bakımı ve INCI Asistanı — Adım adım kullanım kılavuzu (TR / EN) ve PDF indir." />
+  <meta name="theme-color" content="#4A1D5E" />
+  <style>
+    :root {
+      --purple-900: #3A134B;
+      --purple-800: #4A1D5E;
+      --purple-700: #5E2877;
+      --purple-100: #F4ECF8;
+      --purple-050: #FAF6FC;
+      --green-600: #0D965D;
+      --green-500: #0FA968;
+      --green-100: #E5F7EF;
+      --amber-700: #9A5B00;
+      --amber-100: #FFF5DC;
+      --amber-200: #F8DF9D;
+      --slate-900: #1F1B24;
+      --slate-700: #46404F;
+      --slate-500: #6E6778;
+      --border: #E9E3EE;
+      --card-bg: #FFFFFF;
+      --shadow-sm: 0 2px 10px rgba(74, 29, 94, 0.05);
+      --shadow-md: 0 10px 30px rgba(74, 29, 94, 0.08);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      color: var(--slate-900);
+      line-height: 1.6;
+      background-color: #FAF8FC;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(15, 169, 104, 0.11), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(94, 40, 119, 0.12), transparent 38%),
+        radial-gradient(circle at 82% 72%, rgba(15, 169, 104, 0.08), transparent 40%);
+      background-attachment: fixed;
+      min-height: 100vh;
+    }
+
+    /* Sticky Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(250, 248, 252, 0.86);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--purple-800);
+    }
+
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--purple-800), var(--green-500));
+      color: #fff;
+      font-weight: 800;
+      font-size: 18px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 12px rgba(74, 29, 94, 0.22);
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-name {
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 0.04em;
+      color: var(--purple-800);
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--slate-500);
+      font-weight: 500;
+    }
+
+    /* Language Switcher */
+    .lang-switch {
+      display: inline-flex;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 3px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--slate-700);
+      font-weight: 700;
+      font-size: 12.5px;
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--purple-800);
+      color: #FFFFFF;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 24px 18px 64px;
+    }
+
+    /* Hero Card */
+    .hero {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow-md);
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--green-500);
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(24px, 4.5vw, 34px);
+      font-weight: 800;
+      color: var(--purple-800);
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .hero p.subtitle {
+      font-size: 15px;
+      color: var(--slate-700);
+      max-width: 620px;
+      margin: 0 auto 22px;
+    }
+
+    .pdf-actions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14.5px;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.985);
+    }
+
+    .btn-primary {
+      background: var(--purple-800);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(74, 29, 94, 0.22);
+    }
+
+    .btn-primary:hover {
+      background: var(--purple-700);
+    }
+
+    .btn-secondary {
+      background: var(--purple-050);
+      color: var(--purple-800);
+      border: 1.5px solid #D9C9E3;
+    }
+
+    .btn-secondary:hover {
+      background: var(--purple-100);
+    }
+
+    .offline-note {
+      margin-top: 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--green-100);
+      color: #0B6E44;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+    }
+
+    /* Quick Nav Chips */
+    .quick-nav {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 2px 12px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+
+    .quick-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-chip {
+      flex-shrink: 0;
+      text-decoration: none;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      color: var(--purple-800);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow-sm);
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-chip:hover {
+      background: var(--purple-100);
+      border-color: #D2BDD9;
+    }
+
+    /* Overview Grid */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px 20px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--green-600);
+      background: var(--green-100);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 8px;
+    }
+
+    .card h2 {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--purple-800);
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .card p.lead {
+      font-size: 14.5px;
+      color: var(--slate-700);
+      margin-bottom: 14px;
+    }
+
+    .tabs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+    }
+
+    .tab-item {
+      background: var(--purple-050);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .tab-item-title {
+      font-weight: 800;
+      font-size: 14.5px;
+      color: var(--purple-800);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tab-item p {
+      font-size: 13px;
+      color: var(--slate-700);
+      line-height: 1.45;
+    }
+
+    /* Accordion Sections */
+    details.guide-section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+
+    details.guide-section summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      user-select: none;
+    }
+
+    details.guide-section summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .summary-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--purple-100);
+      color: var(--purple-800);
+      font-weight: 800;
+      font-size: 14px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .summary-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--purple-800);
+      line-height: 1.25;
+    }
+
+    .summary-sub {
+      font-size: 12.5px;
+      color: var(--slate-500);
+      margin-top: 2px;
+    }
+
+    .chevron {
+      width: 22px;
+      height: 22px;
+      color: var(--slate-500);
+      transition: transform 0.22s ease;
+      flex-shrink: 0;
+    }
+
+    details[open] .chevron {
+      transform: rotate(180deg);
+      color: var(--purple-800);
+    }
+
+    .section-body {
+      padding: 0 20px 20px;
+      border-top: 1px solid #F2EEF5;
+    }
+
+    .sub-heading {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--purple-900);
+      margin: 18px 0 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sub-badge {
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--green-100);
+      color: var(--green-600);
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+    }
+
+    .step-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .step-list li {
+      position: relative;
+      padding-left: 28px;
+      font-size: 14px;
+      color: var(--slate-700);
+    }
+
+    .step-list li::before {
+      content: attr(data-n);
+      position: absolute;
+      left: 0;
+      top: 2px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--purple-800);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+    }
+
+    .step-list strong {
+      color: var(--slate-900);
+    }
+
+    /* Callout boxes */
+    .tip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .tip-box {
+      background: var(--purple-050);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      font-size: 13.5px;
+      color: var(--slate-700);
+    }
+
+    .tip-box strong {
+      display: block;
+      color: var(--purple-800);
+      margin-bottom: 4px;
+      font-size: 14px;
+    }
+
+    .disclaimer-box {
+      background: var(--amber-100);
+      border: 1px solid var(--amber-200);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      margin-top: 18px;
+      color: #5E3A00;
+      font-size: 13.5px;
+    }
+
+    .disclaimer-box strong {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14.5px;
+      color: var(--amber-700);
+      margin-bottom: 6px;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--slate-500);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .footer-links a {
+      color: var(--purple-800);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+
+    /* Language visibility */
+    .lang-en { display: none; }
+    body.en .lang-tr { display: none; }
+    body.en .lang-en { display: block; }
+    body.en span.lang-en, body.en a.lang-en { display: inline-flex; }
+    body:not(.en) span.lang-tr, body:not(.en) a.lang-tr { display: inline-flex; }
+
+    /* Inline span override */
+    .inline-lang { display: inline; }
+    body.en .inline-lang.lang-tr { display: none; }
+    body.en .inline-lang.lang-en { display: inline; }
+    body:not(.en) .inline-lang.lang-en { display: none; }
+
+    @media (max-width: 520px) {
+      .hero { padding: 22px 16px; }
+      details.guide-section summary { padding: 15px 16px; }
+      .section-body { padding: 0 16px 18px; }
+      .card { padding: 18px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand">
+        <div class="brand-badge">V</div>
+        <div class="brand-text">
+          <span class="brand-name">VITREA</span>
+          <span class="brand-sub inline-lang lang-tr">Kullanıcı Kılavuzu</span>
+          <span class="brand-sub inline-lang lang-en">User Manual</span>
+        </div>
+      </a>
+
+      <div class="lang-switch" role="group" aria-label="Language switch">
+        <button id="btn-tr" class="lang-btn active" type="button" onclick="setLang('tr')">TR</button>
+        <button id="btn-en" class="lang-btn" type="button" onclick="setLang('en')">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="pill-tag">
+        <span class="inline-lang lang-tr">Çevrimdışı Cilt Bakımı &amp; INCI Asistanı</span>
+        <span class="inline-lang lang-en">Offline Skincare &amp; INCI Assistant</span>
+      </div>
+
+      <h1 class="lang-tr">VITREA Kullanıcı Kılavuzu</h1>
+      <h1 class="lang-en">VITREA User Manual</h1>
+
+      <p class="subtitle lang-tr">
+        Adım adım ekran anlatımları, buton işlevleri ve günlük kullanım rehberi.
+        Tüm profil, dolap ve rutin kayıtlarınız internet ve üyelik gerektirmeden yalnızca cihazınızda saklanır.
+      </p>
+      <p class="subtitle lang-en">
+        Step-by-step screen guides, button functions, and daily usage handbook.
+        All of your profile, cabinet, and routine records stay exclusively on your device—no account or internet required.
+      </p>
+
+      <!-- PDF Download Buttons (Primary matches active language) -->
+      <div class="pdf-actions lang-tr">
+        <a class="btn btn-primary" href="./vitrea-kullanici-kilavuzu-tr.pdf" target="_blank" rel="noopener">
+          <span>📄</span> Resimli Türkçe Kılavuz (PDF)
+        </a>
+        <a class="btn btn-secondary" href="./vitrea-user-manual-en.pdf" target="_blank" rel="noopener">
+          <span>🌐</span> English Illustrated Manual (PDF)
+        </a>
+      </div>
+
+      <div class="pdf-actions lang-en">
+        <a class="btn btn-primary" href="./vitrea-user-manual-en.pdf" target="_blank" rel="noopener">
+          <span>📄</span> Illustrated English Manual (PDF)
+        </a>
+        <a class="btn btn-secondary" href="./vitrea-kullanici-kilavuzu-tr.pdf" target="_blank" rel="noopener">
+          <span>🌐</span> Türkçe Resimli Kılavuz (PDF)
+        </a>
+      </div>
+
+      <div class="offline-note">
+        <span>🔒</span>
+        <span class="inline-lang lang-tr">%100 Cihaz İçi Depolama · 28.600+ Çevrimdışı INCI Kataloğu</span>
+        <span class="inline-lang lang-en">100% On-Device Storage · 28,600+ Offline INCI Catalog</span>
+      </div>
+    </section>
+
+    <!-- QUICK NAVIGATION CHIPS -->
+    <nav class="quick-nav" aria-label="Bölümler">
+      <a class="nav-chip" href="#overview"><span class="inline-lang lang-tr">Genel Bakış</span><span class="inline-lang lang-en">Overview</span></a>
+      <a class="nav-chip" href="#sec-1"><span class="inline-lang lang-tr">1. Tarayıcı</span><span class="inline-lang lang-en">1. Scanner</span></a>
+      <a class="nav-chip" href="#sec-2"><span class="inline-lang lang-tr">2. Analiz Raporu</span><span class="inline-lang lang-en">2. Analysis</span></a>
+      <a class="nav-chip" href="#sec-3"><span class="inline-lang lang-tr">3. Güvenlik Kalkanları</span><span class="inline-lang lang-en">3. Shields</span></a>
+      <a class="nav-chip" href="#sec-4"><span class="inline-lang lang-tr">4. Dolabım &amp; PAO</span><span class="inline-lang lang-en">4. Cabinet &amp; PAO</span></a>
+      <a class="nav-chip" href="#sec-5"><span class="inline-lang lang-tr">5. Rutin &amp; Çakışma</span><span class="inline-lang lang-en">5. Routine</span></a>
+      <a class="nav-chip" href="#sec-6"><span class="inline-lang lang-tr">6. 9:16 Kart Stüdyosu</span><span class="inline-lang lang-en">6. Card Studio</span></a>
+      <a class="nav-chip" href="#sec-7"><span class="inline-lang lang-tr">7. Gizlilik</span><span class="inline-lang lang-en">7. Privacy</span></a>
+    </nav>
+
+    <!-- OVERVIEW CARD -->
+    <section id="overview" class="card">
+      <span class="section-eyebrow">
+        <span class="inline-lang lang-tr">Hızlı Başlangıç</span>
+        <span class="inline-lang lang-en">Quick Start</span>
+      </span>
+      <h2 class="lang-tr">Uygulamaya Genel Bakış ve Alt Gezinme Çubuğu</h2>
+      <h2 class="lang-en">App Overview and Bottom Navigation Bar</h2>
+      <p class="lead lang-tr">Ekranın en altında yer alan 4 ana sekme ile tüm özellikler arasında tek dokunuşla geçiş yapabilirsiniz:</p>
+      <p class="lead lang-en">Switch between all core features with a single tap using the 4 main tabs at the bottom of the screen:</p>
+
+      <div class="tabs-grid">
+        <div class="tab-item">
+          <div class="tab-item-title">📷 <span class="inline-lang lang-tr">Tarayıcı</span><span class="inline-lang lang-en">Scanner</span></div>
+          <p class="lang-tr">Kamerayla ürün etiketindeki INCI içerik listesini çevrimdışı okutur veya 28.600+ bileşenlik katalogda manuel arama yapar.</p>
+          <p class="lang-en">Scans INCI lists on product labels offline with your camera or searches the 28,600+ ingredient local catalog manually.</p>
+        </div>
+        <div class="tab-item">
+          <div class="tab-item-title">🧴 <span class="inline-lang lang-tr">Dolabım</span><span class="inline-lang lang-en">Cabinet</span></div>
+          <p class="lang-tr">Sahip olduğunuz ürünleri listeler, açılış tarihinden itibaren PAO geri sayımını ve kullanım başına maliyeti takip eder.</p>
+          <p class="lang-en">Lists your products, tracks Period After Opening (PAO) countdowns from the opening date, and calculates cost per use.</p>
+        </div>
+        <div class="tab-item">
+          <div class="tab-item-title">🗓️ <span class="inline-lang lang-tr">Rutin</span><span class="inline-lang lang-en">Routine</span></div>
+          <p class="lang-tr">Sabah/Akşam uygulama sırasını ve 4 Gece Döngüsünü düzenler; çakışan aktifler için uyarır ve 9:16 paylaşım kartı üretir.</p>
+          <p class="lang-en">Organizes AM/PM layering and the 4-Night Cycle (Skin Cycling); flags conflicting actives and creates 9:16 story cards.</p>
+        </div>
+        <div class="tab-item">
+          <div class="tab-item-title">🛡️ <span class="inline-lang lang-tr">Profil</span><span class="inline-lang lang-en">Profile</span></div>
+          <p class="lang-tr">Cilt tipinizi, güvenlik kalkanlarını (hamilelik, izotretinoin, parfüm, komedojenik), dili, gizlilik ve veri sıfırlama ayarlarını yönetir.</p>
+          <p class="lang-en">Manages skin type, safety shields (pregnancy, isotretinoin, fragrance, comedogenic), language, privacy, and local data reset.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1 -->
+    <details id="sec-1" class="guide-section" open>
+      <summary>
+        <div class="summary-left">
+          <div class="step-num">1</div>
+          <div>
+            <div class="summary-title lang-tr">Canlı Etiket Tarama ve Manuel Arama</div>
+            <div class="summary-title lang-en">Live Label Scanning &amp; Manual Search</div>
+            <div class="summary-sub lang-tr">Çevrimdışı kamera OCR tarayıcı ve 28.600+ INCI kataloğu</div>
+            <div class="summary-sub lang-en">Offline on-device OCR scanner &amp; 28,600+ INCI catalog</div>
+          </div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </summary>
+      <div class="section-body">
+        <div class="sub-heading">
+          <span class="sub-badge">1A</span>
+          <span class="inline-lang lang-tr">Canlı Etiket Tarama (Tarayıcı Ekranı)</span>
+          <span class="inline-lang lang-en">Live Label Scanning (Scanner Screen)</span>
+        </div>
+        <ol class="step-list lang-tr">
+          <li data-n="1"><strong>Kamerayı Etikete Hizalayın:</strong> Ürünün arkasındaki "Ingredients" veya "İçindekiler" listesini yeşil köşeli çerçeveye getirin. Doğrudan parlamadan kaçının.</li>
+          <li data-n="2"><strong>Anlık Bileşen Yakalamayı İzleyin:</strong> Kamera metni okuduğunda <em>Tespit Edilen Bileşenler</em> kutusunda içerikler (ör. Niacinamide, Panthenol, Retinol) otomatik listelenir.</li>
+          <li data-n="3"><strong>Analiz Raporunu Açın:</strong> Listelenen içerikler doğru görünüyorsa mor renkli <strong>Analiz Raporunu Gör</strong> butonuna dokunun.</li>
+          <li data-n="4"><strong>Kamerasız Arama Yapın:</strong> Etiket silikse veya elinizde yalnızca metin varsa alttaki <strong>Manuel Ara</strong> butonunu kullanın.</li>
+        </ol>
+        <ol class="step-list lang-en">
+          <li data-n="1"><strong>Align the Camera with the Label:</strong> Position the "Ingredients" list inside the green-cornered scanning frame. Avoid direct glare and keep the text sharp.</li>
+          <li data-n="2"><strong>Watch Live Ingredient Detection:</strong> Recognized ingredients (e.g., Niacinamide, Panthenol, Retinol) appear automatically as tags in <em>Detected Ingredients</em>.</li>
+          <li data-n="3"><strong>Open the Analysis Report:</strong> Once the detected tags look accurate, tap the purple <strong>View Analysis Report</strong> button.</li>
+          <li data-n="4"><strong>Search Without the Camera:</strong> If the label is faded or you only have text, tap <strong>Manual Search</strong> below.</li>
+        </ol>
+
+        <div class="sub-heading">
+          <span class="sub-badge">1B</span>
+          <span class="inline-lang lang-tr">Manuel Bileşen Arama &amp; Metin Yapıştırarak Analiz</span>
+          <span class="inline-lang lang-en">Manual Ingredient Search &amp; Paste-to-Analyze</span>
+        </div>
+        <ol class="step-list lang-tr">
+          <li data-n="1"><strong>Arama Çubuğuna Yazın:</strong> Bileşenin ilk birkaç harfini (ör. <em>Niacin...</em>) yazarak 28.600+ bileşenlik çevrimdışı kataloğu anında filtreleyin.</li>
+          <li data-n="2"><strong>Sonuç Kartlarını İnceleyin:</strong> Her bileşenin kısa işlevini ve durum rozetini (<em>Güvenli</em>, <em>Aktif</em>) görün; detay kartı için bileşene dokunun.</li>
+          <li data-n="3"><strong>Toplu İçerik Listesi Yapıştırın:</strong> E-ticaret sitelerinden kopyaladığınız tüm INCI listesini saniyeler içinde ayrıştırmak için <strong>Metin Yapıştır ve Analiz Et</strong> butonuna dokunun.</li>
+        </ol>
+        <ol class="step-list lang-en">
+          <li data-n="1"><strong>Type in the Search Bar:</strong> Enter the first few letters (e.g., <em>Niacin...</em>) to filter the 28,600+ ingredient offline catalog instantly.</li>
+          <li data-n="2"><strong>Review Result Cards:</strong> View each ingredient's brief role and status badge (<em>Safe</em>, <em>Active</em>); tap any item to open its Detail Card.</li>
+          <li data-n="3"><strong>Paste a Full Ingredient List:</strong> Tap <strong>Paste Text &amp; Analyze</strong> to evaluate an entire INCI list copied from an online store in seconds.</li>
+        </ol>
+      </div>
+    </details>
+
+    <!-- SECTION 2 -->
+    <details id="sec-2" class="guide-section">
+      <summary>
+        <div class="summary-left">
+          <div class="step-num">2</div>
+          <div>
+            <div class="summary-title lang-tr">İçerik Analiz Raporu ve Bileşen Detayı</div>
+            <div class="summary-title lang-en">Ingredient Analysis Report &amp; Detail Card</div>
+            <div class="summary-sub lang-tr">100 üzerinden uyum skoru, kalkan uyarıları ve güvenli kullanım</div>
+            <div class="summary-sub lang-en">Compatibility score out of 100, shield alerts &amp; usage guide</div>
+          </div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </summary>
+      <div class="section-body">
+        <div class="sub-heading">
+          <span class="sub-badge">2A</span>
+          <span class="inline-lang lang-tr">İçerik Analiz Raporunu Okuma</span>
+          <span class="inline-lang lang-en">Reading the Ingredient Analysis Report</span>
+        </div>
+        <ol class="step-list lang-tr">
+          <li data-n="1"><strong>Uyum Skorunu İnceleyin:</strong> Üst kartta ürün adı, cilt tipinizle uyum özeti (ör. <em>Karma Cilt ile Uyumlu</em>) ve 100 üzerinden uyum halkası görünür.</li>
+          <li data-n="2"><strong>Kalkan Uyarılarını Kontrol Edin:</strong> Aktif güvenlik kalkanlarınıza takılan bir içerik varsa (ör. Retinol) sarı <em>Kalkan Uyarısı</em> şeridi belirir.</li>
+          <li data-n="3"><strong>Bileşen Rozetlerini Okuyun:</strong> Her içeriğin altında işlevi ve sağında <em>Güvenli</em> veya <em>Dikkat</em> rozeti yer alır.</li>
+          <li data-n="4"><strong>Dolabınıza Kaydedin:</strong> Ürünü içerik profiliyle birlikte <em>Dolabım</em> sekmesine aktarmak için <strong>Dolabıma Ekle</strong> butonuna dokunun.</li>
+        </ol>
+        <ol class="step-list lang-en">
+          <li data-n="1"><strong>Check the Compatibility Score:</strong> The top card shows the product name, skin-type summary (e.g., <em>Compatible with Combination Skin</em>), and a score ring out of 100.</li>
+          <li data-n="2"><strong>Check Shield Alerts:</strong> If an ingredient triggers one of your personal safety shields (e.g., Retinol), a yellow <em>Shield Alert</em> banner appears immediately below.</li>
+          <li data-n="3"><strong>Read Ingredient Badges:</strong> Each ingredient displays its primary function along with a <em>Safe</em> or <em>Caution</em> status badge.</li>
+          <li data-n="4"><strong>Save to Your Cabinet:</strong> Tap <strong>Add to My Cabinet</strong> at the bottom to save the product and its ingredient profile directly to your Cabinet tab.</li>
+        </ol>
+
+        <div class="sub-heading">
+          <span class="sub-badge">2B</span>
+          <span class="inline-lang lang-tr">Bileşen Detay Kartı</span>
+          <span class="inline-lang lang-en">Ingredient Detail Card</span>
+        </div>
+        <ol class="step-list lang-tr">
+          <li data-n="1"><strong>Bileşen Sınıfı:</strong> Herhangi bir bileşene dokunduğunuzda INCI adı, kimyasal sınıfı (ör. <em>Vitamin A Türevi</em>) ve etki rozeti görünür.</li>
+          <li data-n="2"><strong>Aktif Kalkan Nedeni:</strong> Profilinizdeki kalkanlardan biriyle eşleşiyorsa (ör. <em>Hamilelik Kalkanı Uyarısı</em>) nedeni turuncu bilgi kartında açıklanır.</li>
+          <li data-n="3"><strong>Kullanım Rehberi:</strong> <em>Temel İşlev</em>, <em>Önerilen Zaman</em> (ör. Yalnızca Akşam · Güneş Koruyucu ile) ve <em>Çakışan Aktifler</em> tek bakışta listelenir.</li>
+        </ol>
+        <ol class="step-list lang-en">
+          <li data-n="1"><strong>Ingredient Class:</strong> Tap any ingredient to view its INCI name, chemical class (e.g., <em>Vitamin A Derivative</em>), and risk/activity badge.</li>
+          <li data-n="2"><strong>Active Shield Reason:</strong> When flagged by an enabled shield (e.g., <em>Pregnancy Shield Alert</em>), an amber card clearly explains why.</li>
+          <li data-n="3"><strong>Usage Guide:</strong> Lists <em>Primary Function</em>, <em>Recommended Time</em> (e.g., Evening Only · Use with Sunscreen), and <em>Conflicting Actives</em>.</li>
+        </ol>
+      </div>
+    </details>
+
+    <!-- SECTION 3 -->
+    <details id="sec-3" class="guide-section">
+      <summary>
+        <div class="summary-left">
+          <div class="step-num">3</div>
+          <div>
+            <div class="summary-title lang-tr">Cilt Profili ve Kişisel Güvenlik Kalkanları</div>
+            <div class="summary-title lang-en">Skin Profile &amp; Personal Safety Shields</div>
+            <div class="summary-sub lang-tr">Cilt tipi seçimi, Hamilelik, İzotretinoin, Parfüm ve Komedojenik kalkanları</div>
+            <div class="summary-sub lang-en">Skin type, Pregnancy, Isotretinoin, Fragrance &amp; Comedogenic filters</div>
+          </div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </summary>
+      <div class="section-body">
+        <ol class="step-list lang-tr">
+          <li data-n="1"><strong>Cilt Tipinizi Seçin:</strong> <em>Profil</em> sekmesinden size uyan seçeneğe (<em>Kuru</em>, <em>Karma</em>, <em>Yağlı</em> veya <em>Hassas</em>) dokunun. Tüm analiz skorları buna göre güncellenir.</li>
+          <li data-n="2"><strong>Hamilelik Kalkanı:</strong> Hamilelik veya emzirme dönemindeyseniz açın; retinoidler ve dikkat gerektiren belirli asitler otomatik işaretlenir.</li>
+          <li data-n="3"><strong>İzotretinoin Kalkanı:</strong> Yoğun akne tedavisi görüyorsanız cildi kurutabilecek veya tahriş edebilecek sert aktifler için ek koruma sağlar.</li>
+          <li data-n="4"><strong>Parfüm ve Komedojenik Filtreler:</strong> Kokuya duyarlıysanız <em>Parfüm Filtresi</em>ni, akneye meyilli ciltler için <em>Komedojenik Uyarı</em>yı açın. Her değişiklik anında kaydedilir.</li>
+        </ol>
+        <ol class="step-list lang-en">
+          <li data-n="1"><strong>Select Your Skin Type:</strong> In the <em>Profile</em> tab, choose <em>Dry</em>, <em>Combination</em>, <em>Oily</em>, or <em>Sensitive</em>. All analysis scores update automatically.</li>
+          <li data-n="2"><strong>Pregnancy Shield:</strong> Enable during pregnancy or breastfeeding to automatically flag retinoids and specific acids requiring caution.</li>
+          <li data-n="3"><strong>Isotretinoin Shield:</strong> Turn on during intensive acne treatment for extra protection against harsh, drying, or irritating actives.</li>
+          <li data-n="4"><strong>Fragrance &amp; Comedogenic Filters:</strong> Enable the <em>Fragrance &amp; Essential Oil Filter</em> for scent sensitivity and <em>Comedogenic Warning</em> for acne-prone skin. All changes save automatically.</li>
+        </ol>
+      </div>
+    </details>
+
+    <!-- SECTION 4 -->
+    <details id="sec-4" class="guide-section">
+      <summary>
+        <div class="summary-left">
+          <div class="step-num">4</div>
+          <div>
+            <div class="summary-title lang-tr">Akıllı Kozmetik Dolabı ve PAO Takibi</div>
+            <div class="summary-title lang-en">Smart Cosmetic Cabinet &amp; PAO Tracking</div>
+            <div class="summary-sub lang-tr">Açılış süresi geri sayımı, yerel hatırlatıcı ve kullanım başı maliyet</div>
+            <div class="summary-sub lang-en">Opening countdown, local reminders &amp; cost-per-use tracking</div>
+          </div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </summary>
+      <div class="section-body">
+        <div class="sub-heading">
+          <span class="sub-badge">4A</span>
+          <span class="inline-lang lang-tr">Dolabım Ekranı ve PAO Sayaçları</span>
+          <span class="inline-lang lang-en">My Cabinet &amp; PAO Counters</span>
+        </div>
+        <ol class="step-list lang-tr">
+          <li data-n="1"><strong>Özet Sayaçlar:</strong> Üstteki iki kartta toplam <em>Aktif Ürün</em> sayısını ve süresi yaklaşan ürünleri gösteren <em>Yaklaşan PAO</em> sayacını izleyin.</li>
+          <li data-n="2"><strong>Durum Rozetleri:</strong> Süresi bol ürünler yeşil <em>Taze</em>, süresi azalanlar turuncu <em>Az Kaldı</em> rozetiyle vurgulanır.</li>
+          <li data-n="3"><strong>Yerel Hatırlatıcılar:</strong> Kullanım süresi dolmak üzere olan ürünler için cihaz içi bildirimlerle önceden uyarılırsınız.</li>
+        </ol>
+        <ol class="step-list lang-en">
+          <li data-n="1"><strong>Summary Counters:</strong> Monitor your total <em>Active Products</em> and <em>Upcoming PAO</em> counts at the top of the screen.</li>
+          <li data-n="2"><strong>Status Badges:</strong> Products with plenty of time left show a green <em>Fresh</em> badge, while items nearing expiry display an amber <em>Expiring</em> badge.</li>
+          <li data-n="3"><strong>Local Reminders:</strong> Receive on-device notifications before products expire so you avoid using degraded formulas.</li>
+        </ol>
+
+        <div class="sub-heading">
+          <span class="sub-badge">4B</span>
+          <span class="inline-lang lang-tr">Yeni Ürün Ekleme, PAO ve Birim Maliyet</span>
+          <span class="inline-lang lang-en">Add New Product, PAO &amp; Cost Entry</span>
+        </div>
+        <ol class="step-list lang-tr">
+          <li data-n="1"><strong>+ Ürün Ekle:</strong> Dolabım ekranının sağ üstündeki butona dokunup ürün adını ve takvimden açılış tarihini seçin.</li>
+          <li data-n="2"><strong>PAO Süresi Seçin:</strong> Ambalajdaki açık kapak simgesine göre <em>3M</em>, <em>6M</em>, <em>12M</em> veya <em>24M</em> seçeneğine dokunun.</li>
+          <li data-n="3"><strong>Fiyat ve Tahmini Kullanım:</strong> Ürün fiyatı ve tahmini kullanım adedini girerek kullanım başına maliyeti otomatik hesaplatın.</li>
+          <li data-n="4"><strong>Kaydedin:</strong> <em>Süre Yaklaşınca Hatırlat</em> anahtarını açıp <strong>Dolabıma Kaydet</strong> butonuna dokunun.</li>
+        </ol>
+        <ol class="step-list lang-en">
+          <li data-n="1"><strong>+ Add Product:</strong> Tap the top-right button, enter the product name, and pick the opening date from the calendar.</li>
+          <li data-n="2"><strong>Choose PAO Period:</strong> Select <em>3M</em>, <em>6M</em>, <em>12M</em>, or <em>24M</em> according to the open-jar symbol on the packaging.</li>
+          <li data-n="3"><strong>Price &amp; Estimated Uses:</strong> Enter the price and estimated uses so VITREA calculates your cost per application automatically.</li>
+          <li data-n="4"><strong>Save:</strong> Turn on <em>Remind Before Expiry</em> and tap <strong>Save to My Cabinet</strong> to start the countdown.</li>
+        </ol>
+      </div>
+    </details>
+
+    <!-- SECTION 5 -->
+    <details id="sec-5" class="guide-section">
+      <summary>
+        <div class="summary-left">
+          <div class="step-num">5</div>
+          <div>
+            <div class="summary-title lang-tr">Rutin Tepsisi, 4 Gece Döngüsü ve Çakışma Kalkanı</div>
+            <div class="summary-title lang-en">Routine Tray, 4-Night Cycle &amp; Conflict Shield</div>
+            <div class="summary-sub lang-tr">Sabah/Akşam katmanlama sırası ve aktif çakışma çözümü</div>
+            <div class="summary-sub lang-en">AM/PM layering order, Skin Cycling &amp; one-tap conflict resolution</div>
+          </div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </summary>
+      <div class="section-body">
+        <div class="sub-heading">
+          <span class="sub-badge">5A</span>
+          <span class="inline-lang lang-tr">Akşam Rutini ve 4 Gece Döngüsü (Skin Cycling)</span>
+          <span class="inline-lang lang-en">Evening Routine &amp; 4-Night Cycle (Skin Cycling)</span>
+        </div>
+        <ol class="step-list lang-tr">
+          <li data-n="1"><strong>Sabah / Akşam Geçişi:</strong> Üstteki geçiş çubuğuyla gündüz veya gece tepsinizi açın.</li>
+          <li data-n="2"><strong>Gece Adımını Seçin:</strong> Akşam sekmesinde <em>1. Peeling</em>, <em>2. Retinol</em>, <em>3. Onarım</em> ve <em>4. Onarım</em> adımlarından içinde bulunduğunuz geceyi seçin.</li>
+          <li data-n="3"><strong>Numaralı Sırayı İzleyin:</strong> Kartlar (ör. 1. Nazik Temizleyici → 2. Retinol Serumu → 3. Seramid Bariyer Kremi) doğru uygulama sırasını gösterir.</li>
+        </ol>
+        <ol class="step-list lang-en">
+          <li data-n="1"><strong>Switch Morning / Evening:</strong> Use the top toggle to view your daytime or evening routine tray.</li>
+          <li data-n="2"><strong>Pick Your Cycle Night:</strong> In Evening view, choose <em>Night 1: Exfoliate</em>, <em>Night 2: Retinol</em>, <em>Night 3: Recovery</em>, or <em>Night 4: Recovery</em>.</li>
+          <li data-n="3"><strong>Follow Numbered Steps:</strong> Cards guide your exact layering order (e.g., 1. Gentle Cleanser → 2. Retinol Serum → 3. Ceramide Repair Cream).</li>
+        </ol>
+
+        <div class="sub-heading">
+          <span class="sub-badge">5B</span>
+          <span class="inline-lang lang-tr">Sabah Rutini ve Ürün Ekleme</span>
+          <span class="inline-lang lang-en">Morning Routine Order &amp; Adding Products</span>
+        </div>
+        <ol class="step-list lang-tr">
+          <li data-n="1"><strong>Uyum Onayı:</strong> Çakışma yoksa üstte yeşil <em>Çakışma Yok · Sabah Rutini Uyumlu</em> bandı görünür.</li>
+          <li data-n="2"><strong>Gündüz Katmanlaması:</strong> Ürünler en hafif dokudan güneş koruyucuya doğru sıralanır (Temizleyici → Antioksidan → Nemlendirici → SPF 50+).</li>
+          <li data-n="3"><strong>+ Rutine Ürün Ekle:</strong> Alttaki butona dokunup dolabınızdaki ürünleri rutine dahil edebilirsiniz.</li>
+        </ol>
+        <ol class="step-list lang-en">
+          <li data-n="1"><strong>Verify Compatibility:</strong> When conflict-free, a green <em>No Conflicts · Morning Routine Compatible</em> banner appears at the top.</li>
+          <li data-n="2"><strong>Daytime Layering:</strong> Products are ordered from lightest texture to protective finish (Cleanser → Vitamin C → Moisturizer → SPF 50+).</li>
+          <li data-n="3"><strong>+ Add Product to Routine:</strong> Tap the bottom button to pull any saved product from your cabinet into your routine.</li>
+        </ol>
+
+        <div class="sub-heading">
+          <span class="sub-badge">5C</span>
+          <span class="inline-lang lang-tr">Aktif Çakışma Uyarısı ve Farklı Geceye Taşıma</span>
+          <span class="inline-lang lang-en">Active Conflict Alert &amp; Move to Another Night</span>
+        </div>
+        <ol class="step-list lang-tr">
+          <li data-n="1"><strong>Çakışma Kalkanı:</strong> Aynı geceye iki güçlü aktif (ör. Glikolik Asit [AHA] ve Retinol) eklendiğinde sarı <em>Aktif Çakışması Tespit Edildi</em> kartı açılır.</li>
+          <li data-n="2"><strong>Ürün Rozetleri:</strong> Çakışan ürünler turuncu <em>Çakışma</em>, sorunsuz ürünler yeşil <em>Uyumlu</em> rozetiyle işaretlenir.</li>
+          <li data-n="3"><strong>Tek Dokunuşla Çözüm:</strong> Alttaki mor <strong>Farklı Geceye Taşı</strong> butonuna dokunarak aktiflerden birini 4 Gece Döngüsündeki uygun geceye kaydırın.</li>
+        </ol>
+        <ol class="step-list lang-en">
+          <li data-n="1"><strong>Conflict Shield Alert:</strong> Layering two potent actives on the same night (e.g., Glycolic Acid [AHA] and Retinol) triggers an amber <em>Active Conflict Detected</em> card.</li>
+          <li data-n="2"><strong>Item Badges:</strong> Conflicting items show an amber <em>Conflict</em> badge; safe items display a green <em>Compatible</em> badge.</li>
+          <li data-n="3"><strong>One-Tap Fix:</strong> Tap the purple <strong>Move to Another Night</strong> button to shift one active to a suitable night in your 4-Night Cycle.</li>
+        </ol>
+      </div>
+    </details>
+
+    <!-- SECTION 6 -->
+    <details id="sec-6" class="guide-section">
+      <summary>
+        <div class="summary-left">
+          <div class="step-num">6</div>
+          <div>
+            <div class="summary-title lang-tr">9:16 Rutin Kart Stüdyosu (Paylaşım)</div>
+            <div class="summary-title lang-en">9:16 Routine Card Studio (Sharing)</div>
+            <div class="summary-sub lang-tr">Temalı hikâye kartı oluşturma, kaydetme ve paylaşma</div>
+            <div class="summary-sub lang-en">Create, theme, save &amp; share stylish vertical routine cards</div>
+          </div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </summary>
+      <div class="section-body">
+        <ol class="step-list lang-tr">
+          <li data-n="1"><strong>Önizlemeyi Kontrol Edin:</strong> <em>Rutin</em> ekranından <em>Kart Stüdyosu</em>nu açtığınızda rutininizin başlığı ve adım adım ürün listesi dikey 9:16 karta otomatik yerleşir.</li>
+          <li data-n="2"><strong>Tema Rengini Seçin:</strong> Kartın altındaki renk dairelerine dokunarak arka plan ve vurgu tonunu değiştirin.</li>
+          <li data-n="3"><strong>Dışa Aktarın ve Paylaşın:</strong> <strong>Kartı Dışa Aktar ve Paylaş</strong> butonuna dokunarak galerinize kaydedin veya sosyal medya hikâyelerinizde paylaşın.</li>
+        </ol>
+        <ol class="step-list lang-en">
+          <li data-n="1"><strong>Review the Card Preview:</strong> Open <em>Card Studio</em> from the Routine tab to see your routine title, steps, and score arranged on a vertical 9:16 card.</li>
+          <li data-n="2"><strong>Customize the Theme:</strong> Tap the color swatches below the card to personalize the background and accent palette.</li>
+          <li data-n="3"><strong>Export &amp; Share:</strong> Tap <strong>Share 9:16 Card</strong> to save the image to your gallery or post directly to messaging and social media apps.</li>
+        </ol>
+      </div>
+    </details>
+
+    <!-- SECTION 7 -->
+    <details id="sec-7" class="guide-section">
+      <summary>
+        <div class="summary-left">
+          <div class="step-num">7</div>
+          <div>
+            <div class="summary-title lang-tr">Gizlilik, Dil, Bildirimler ve Yerel Veri Ayarları</div>
+            <div class="summary-title lang-en">Privacy, Language, Notifications &amp; Local Data</div>
+            <div class="summary-sub lang-tr">Hesapsız mimari, TR/EN geçişi, rıza yönetimi ve tek dokunuşla sıfırlama</div>
+            <div class="summary-sub lang-en">Account-free storage, TR/EN switch, ad consent &amp; data reset</div>
+          </div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </summary>
+      <div class="section-body">
+        <ol class="step-list lang-tr">
+          <li data-n="1"><strong>%100 Cihaz İçi Depolama:</strong> <em>Profil → Gizlilik ve Ayarlar</em> ekranı, verilerinizin hiçbir bulut sunucusuna aktarılmadığını teyit eder.</li>
+          <li data-n="2"><strong>Uygulama Dili:</strong> <em>Türkçe / EN</em> seçeneğiyle arayüz dilini anında değiştirebilirsiniz.</li>
+          <li data-n="3"><strong>PAO Süre Bildirimleri:</strong> Yaklaşan son kullanma tarihi hatırlatıcılarını dilediğiniz zaman açıp kapatabilirsiniz.</li>
+          <li data-n="4"><strong>Gizlilik Politikası ve Reklam Rızası:</strong> Gizlilik politikasının tam metnini çevrimdışı okuyabilir, <em>Reklam Gizliliği ve Ağlar</em> üzerinden rıza tercihlerinizi yönetebilirsiniz.</li>
+          <li data-n="5"><strong>Tüm Yerel Verileri Sıfırla:</strong> En alttaki kırmızı butonla profil, dolap ve rutin kayıtlarınızı cihazınızdan kalıcı olarak temizleyebilirsiniz.</li>
+        </ol>
+        <ol class="step-list lang-en">
+          <li data-n="1"><strong>100% On-Device Storage:</strong> <em>Profile → Privacy &amp; Settings</em> confirms your skin profile, cabinet, and routines stay strictly on your phone.</li>
+          <li data-n="2"><strong>App Language:</strong> Tap <em>TR / EN</em> to switch the interface immediately between Turkish and English.</li>
+          <li data-n="3"><strong>PAO Expiry Notifications:</strong> Toggle local device expiration reminders on or off anytime.</li>
+          <li data-n="4"><strong>Privacy Policy &amp; Ad Consent:</strong> Read the complete Privacy Policy offline and manage your ad consent settings under <em>Ad Privacy &amp; Networks</em>.</li>
+          <li data-n="5"><strong>Reset All Local Data:</strong> Use the red-bordered button at the bottom to permanently erase all local profile, cabinet, and routine data.</li>
+        </ol>
+      </div>
+    </details>
+
+    <!-- QUICK TIPS -->
+    <section class="card">
+      <span class="section-eyebrow">
+        <span class="inline-lang lang-tr">İpuçları</span>
+        <span class="inline-lang lang-en">Quick Tips</span>
+      </span>
+      <h2 class="lang-tr">Hızlı İpuçları ve Önemli Bilgilendirme</h2>
+      <h2 class="lang-en">Quick Tips &amp; Important Information</h2>
+
+      <div class="tip-grid">
+        <div class="tip-box">
+          <strong class="lang-tr">📸 En Doğru OCR Taraması</strong>
+          <strong class="lang-en">📸 Best OCR Accuracy</strong>
+          <span class="lang-tr">Etiketi iyi aydınlatılmış ortamda, kamerayı şişeden 15–20 cm uzaklıkta sabit tutarak tarayın. Silindirik şişelerde metnin tek yüzünü çerçeveye alın.</span>
+          <span class="lang-en">Scan labels in bright, even light holding the camera steady 15–20 cm away. For cylindrical bottles, frame one flat side of the text at a time.</span>
+        </div>
+        <div class="tip-box">
+          <strong class="lang-tr">⏳ Yeni Ürün Eklerken</strong>
+          <strong class="lang-en">⏳ Logging New Products</strong>
+          <span class="lang-tr">Ürün kapağını ilk açtığınız gün <em>Dolabım</em> sekmesine ekleyip PAO süresini girerseniz kalan gün sayacı en doğru şekilde işler.</span>
+          <span class="lang-en">Log each product in your <em>Cabinet</em> on the exact day you first open it so the PAO countdown stays accurate.</span>
+        </div>
+        <div class="tip-box">
+          <strong class="lang-tr">💾 Veri Yedekleme Notu</strong>
+          <strong class="lang-en">💾 Local Data Notice</strong>
+          <span class="lang-tr">Bulut hesabı kullanılmadığı için uygulamayı kaldırmanız veya <em>Tüm Yerel Verileri Sıfırla</em> seçeneğini onaylamanız yerel kayıtlarınızı siler.</span>
+          <span class="lang-en">Because VITREA uses no cloud accounts, uninstalling the app or confirming <em>Reset All Local Data</em> permanently removes your records.</span>
+        </div>
+      </div>
+
+      <div class="disclaimer-box">
+        <strong class="lang-tr">⚠️ Tıbbi Bilgilendirme ve Sorumluluk Reddi</strong>
+        <strong class="lang-en">⚠️ Medical Notice and Disclaimer</strong>
+        <p class="lang-tr">
+          VITREA yalnızca eğitim ve kozmetik içerik (INCI) bilgilendirmesi amacıyla tasarlanmıştır; tıbbi teşhis, tedavi veya dermatolojik danışmanlık yerine geçmez. Hamilelik, emzirme, reçeteli akne tedavisi (izotretinoin vb.) veya ciddi cilt rahatsızlıklarında ürün kullanmadan önce mutlaka bir dermatoloğa veya hekime danışın.
+        </p>
+        <p class="lang-en">
+          VITREA is designed strictly for educational and cosmetic ingredient (INCI) informational purposes; it does not constitute medical diagnosis, treatment, or dermatological advice. Always consult a dermatologist or qualified healthcare professional before using skincare products during pregnancy, breastfeeding, prescription acne treatment (such as isotretinoin), or for serious skin conditions.
+        </p>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-links">
+        <a href="../">
+          <span class="inline-lang lang-tr">Gizlilik Politikası</span>
+          <span class="inline-lang lang-en">Privacy Policy</span>
+        </a>
+        <a href="mailto:sezgin.karagulle92@gmail.com">
+          <span class="inline-lang lang-tr">Destek &amp; İletişim</span>
+          <span class="inline-lang lang-en">Support &amp; Contact</span>
+        </a>
+      </div>
+      <div>© 2026 VITREA · Offline Skincare &amp; INCI Assistant</div>
+    </footer>
+  </main>
+
+  <script>
+    function setLang(lang) {
+      const normalized = (lang === 'en') ? 'en' : 'tr';
+      document.body.classList.toggle('en', normalized === 'en');
+      document.documentElement.lang = normalized;
+      document.getElementById('btn-tr').classList.toggle('active', normalized === 'tr');
+      document.getElementById('btn-en').classList.toggle('active', normalized === 'en');
+      document.title = normalized === 'en'
+        ? 'VITREA — User Manual (EN / TR)'
+        : 'VITREA — Kullanıcı Kılavuzu (TR / EN)';
+
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set('lang', normalized);
+        window.history.replaceState({}, '', url);
+      } catch (_) {}
+    }
+
+    (function initLang() {
+      const params = new URLSearchParams(window.location.search);
+      const qLang = (params.get('lang') || '').toLowerCase();
+      if (qLang === 'en' || qLang === 'tr') {
+        setLang(qLang);
+        return;
+      }
+      const browserLang = (navigator.language || 'tr').toLowerCase();
+      setLang(browserLang.startsWith('tr') ? 'tr' : 'en');
+    })();
+  </script>
+</body>
+</html>
