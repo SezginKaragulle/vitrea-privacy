@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VITREA — Gizlilik Politikası / Privacy Policy</title>
+  <style>
+    :root {
+      --bg: #F6F2F9;
+      --card: #FFFFFF;
+      --surface: #F7F5F9;
+      --border: #E5DFEC;
+      --plum: #5B3E65;
+      --plum-soft: #F2ECF5;
+      --emerald: #109868;
+      --emerald-soft: #E9F7F1;
+      --text: #1E1926;
+      --muted: #5E5468;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      color: var(--plum);
+      text-transform: uppercase;
+    }
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--emerald);
+      display: inline-block;
+    }
+    h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .meta {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .lang-toggle {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 4px;
+    }
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--plum);
+      color: #FFFFFF;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 18px;
+    }
+    .pill {
+      display: inline-block;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid #B5E4D3;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .section-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 20px;
+      margin-bottom: 12px;
+    }
+    .section-card h2 {
+      margin: 0 0 8px;
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--plum);
+    }
+    .section-card p {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--text);
+    }
+    .footer {
+      margin-top: 22px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .lang-block[hidden] {
+      display: none;
+    }
+  </style>
+  <noscript>
+    <style>
+      #content-en[hidden] {
+        display: block !important;
+        margin-top: 28px;
+      }
+      .lang-toggle {
+        display: none !important;
+      }
+    </style>
+  </noscript>
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div class="brand">
+        <span class="brand-badge"><span class="brand-dot"></span>VITREA</span>
+        <h1 id="page-title">Gizlilik Politikası ve Çevrimdışı Güvence</h1>
+        <p class="meta" id="page-meta">Android Paket Kimliği: <code>com.vitrea.app</code> · Sürüm 1.0.0</p>
+      </div>
+      <div class="lang-toggle" role="group" aria-label="Language selector">
+        <button type="button" id="btn-tr" class="lang-btn active" onclick="setLang('tr')">Türkçe</button>
+        <button type="button" id="btn-en" class="lang-btn" onclick="setLang('en')">English</button>
+      </div>
+    </header>
+
+    <section id="content-tr" class="lang-block" lang="tr">
+      <div class="pill-row">
+        <span class="pill">Hesap Gerektirmez</span>
+        <span class="pill">Cihaz İçi SQLite &amp; OCR</span>
+        <span class="pill">28.600+ Çevrimdışı INCI</span>
+      </div>
+
+      <article class="section-card">
+        <h2>1. Kapsam ve Cihaz İçi Depolama</h2>
+        <p>VITREA (<code>com.vitrea.app</code>) hesap açma veya bulut senkronizasyonu gerektirmez. Cilt profilin, güvenlik kalkanların (hamilelik, emzirme, izotretinoin/Roaccutane ve kişisel alerjenler), kozmetik dolabın, PAO açılış tarihlerin, kullanım/maliyet kayıtların ve 4 Gece rutin planın yalnızca cihazındaki yerel SQLite veritabanında çevrimdışı saklanır; sunucularımıza gönderilmez.</p>
+      </article>
+
+      <article class="section-card">
+        <h2>2. Kamera, OCR ve Yerel Bildirimler</h2>
+        <p>İçindekiler etiketi OCR taraması tamamen cihaz içinde işlenir; kamera kareleri veya galeriden seçilen fotoğraflar hiçbir sunucuya yüklenmez. PAO tazelik ve akşam rutini hatırlatıcıları yalnızca cihaz içi yerel bildirim olarak planlanır.</p>
+      </article>
+
+      <article class="section-card">
+        <h2>3. Reklamlar ve Rıza Yönetimi (Google AdMob &amp; UMP)</h2>
+        <p>Uygulamayı ücretsiz sunabilmek için Google Mobile Ads (AdMob) ve Google User Messaging Platform (UMP) rıza altyapısı kullanılır. Bölge ve rıza tercihine bağlı olarak Google SDK tarafından reklam kimliği, IP tabanlı yaklaşık konum ile reklam etkileşim ve tanılama verileri işlenebilir. Tercihini istediğin an uygulama içindeki <strong>Profil &gt; Reklam Gizliliği ve Ağlar</strong> kartından değiştirebilirsin.</p>
+      </article>
+
+      <article class="section-card">
+        <h2>4. Veri Saklama ve Silme Kontrolü</h2>
+        <p>Uygulama içinde <strong>Profil &gt; Hakkında ve Veri Yönetimi &gt; Yerel Verilerimi Sıfırla</strong> adımıyla tüm yerel kişisel verilerini (28.600+ çevrimdışı INCI bileşen kataloğu korunarak) tek adımda kalıcı olarak silebilirsin. Uygulamayı cihazından kaldırman da tüm yerel kayıtları siler.</p>
+      </article>
+
+      <article class="section-card">
+        <h2>5. Çocukların Gizliliği ve Tıbbi Sınır</h2>
+        <p>VITREA 13 yaşın altındaki çocuklara yönelik değildir ve bilerek çocuklara ait kişisel veri toplamaz. Sunulan kozmetik içerik analizleri ve güvenlik kalkanları eğitim ve farkındalık amaçlıdır; tıbbi teşhis veya dermatolojik tedavinin yerine geçmez.</p>
+      </article>
+    </section>
+
+    <section id="content-en" class="lang-block" lang="en" hidden>
+      <div class="pill-row">
+        <span class="pill">No Account Required</span>
+        <span class="pill">On-Device SQLite &amp; OCR</span>
+        <span class="pill">28,600+ Offline INCI</span>
+      </div>
+
+      <article class="section-card">
+        <h2>1. Scope &amp; On-Device Storage</h2>
+        <p>VITREA (<code>com.vitrea.app</code>) requires no account creation or cloud sync. Your skin profile, medical and allergen safety shields (pregnancy, breastfeeding, isotretinoin/Roaccutane, and custom avoid list), cosmetic cabinet, PAO opening dates, usage and cost logs, and 4-Night routine schedules are stored strictly offline in your device's local SQLite database and are never uploaded to our servers.</p>
+      </article>
+
+      <article class="section-card">
+        <h2>2. Camera, OCR &amp; Local Notifications</h2>
+        <p>Ingredient label OCR scanning runs entirely on-device; camera frames and selected gallery photos are never uploaded to any server. PAO freshness and evening routine reminders are scheduled strictly as local notifications on your device.</p>
+      </article>
+
+      <article class="section-card">
+        <h2>3. Ads &amp; Consent Management (Google AdMob &amp; UMP)</h2>
+        <p>To keep VITREA free, Google Mobile Ads (AdMob) and Google User Messaging Platform (UMP) consent tools are used. Depending on your region and consent choice, the Google SDK may process advertising ID, approximate IP-based location, and ad interaction or diagnostic data. You can update your preference anytime under <strong>Profile &gt; Ad Privacy &amp; Networks</strong>.</p>
+      </article>
+
+      <article class="section-card">
+        <h2>4. Data Retention &amp; Deletion Control</h2>
+        <p>You can permanently erase all your local personal data in one step via <strong>Profile &gt; About &amp; Data Management &gt; Reset My Local Data</strong> (while preserving the offline 28,600+ INCI ingredient catalog). Uninstalling the app from your device also deletes all local records.</p>
+      </article>
+
+      <article class="section-card">
+        <h2>5. Children's Privacy &amp; Medical Disclaimer</h2>
+        <p>VITREA is not directed to children under 13 and does not knowingly collect personal data from children. Cosmetic ingredient analyses and safety shields are provided for educational awareness only and do not replace medical diagnosis or dermatological treatment.</p>
+      </article>
+    </section>
+
+    <noscript>
+      <p class="footer">JavaScript is disabled — both Turkish and English privacy policy sections are shown above.</p>
+    </noscript>
+
+    <footer class="footer">
+      VITREA · Clinical Skincare &amp; Ingredient Analysis · <code>com.vitrea.app</code>
+    </footer>
+  </main>
+
+  <script>
+    function setLang(lang) {
+      var isTr = lang === 'tr';
+      document.documentElement.lang = isTr ? 'tr' : 'en';
+      document.getElementById('content-tr').hidden = !isTr;
+      document.getElementById('content-en').hidden = isTr;
+      document.getElementById('btn-tr').className = isTr ? 'lang-btn active' : 'lang-btn';
+      document.getElementById('btn-en').className = isTr ? 'lang-btn' : 'lang-btn active';
+      document.getElementById('page-title').textContent = isTr
+        ? 'Gizlilik Politikası ve Çevrimdışı Güvence'
+        : 'Privacy Policy & Offline Guarantee';
+      document.getElementById('page-meta').innerHTML = isTr
+        ? 'Android Paket Kimliği: <code>com.vitrea.app</code> · Sürüm 1.0.0'
+        : 'Android Package ID: <code>com.vitrea.app</code> · Version 1.0.0';
+    }
+    (function () {
+      var navLang = (navigator.language || 'tr').toLowerCase();
+      setLang(navLang.indexOf('tr') === 0 ? 'tr' : 'en');
+    })();
+  </script>
+</body>
+</html>
